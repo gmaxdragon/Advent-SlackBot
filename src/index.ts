@@ -18,3 +18,20 @@ const app = new App({
 
   app.logger.info('Your Slack bot is running!')
 })();
+
+app.message(':smile:', async ({ message, say }) => {
+  if (
+    message.subtype === undefined ||
+    message.subtype === 'bot_message' ||
+    message.subtype === 'file_share' ||
+    message.subtype === 'thread_broadcast'
+  ) {
+    await say(`Hello, <@${message.user}>, please watch this video: https://www.youtube.com/watch?v=zL19uMsnpSU&list=RDzL19uMsnpSU&start_radio=1`);
+  }
+});
+
+app.command('/help', async ({ command, ack, respond }) => {
+  await ack();
+
+  await respond(`${command.text}`);
+});
